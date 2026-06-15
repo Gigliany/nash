@@ -327,10 +327,11 @@ function animateCounter(el, target, duration = 1500) {
   const PHONE = '5541985278808';
 
   const SERVICES = {
-    food:     { label: 'Site para Restaurante', base: 797,  product: 'site para restaurantes' },
-    store:    { label: 'Loja Virtual',          base: 997,  product: 'loja virtual com catálogo' },
-    services: { label: 'Site Institucional',    base: 697,  product: 'site institucional' },
-    landing:  { label: 'Landing Page',          base: 497,  product: 'landing page de vendas' },
+    food:       { label: 'Site para Restaurante',          base: 797,  product: 'site para restaurantes' },
+    store:      { label: 'Loja Virtual',                   base: 997,  product: 'loja virtual com catálogo' },
+    services:   { label: 'Site Institucional',             base: 697,  product: 'site institucional' },
+    landing:    { label: 'Landing Page',                   base: 497,  product: 'landing page de vendas' },
+    automation: { label: 'Chatbot & Automação WhatsApp',   base: 597,  product: 'chatbot de vendas no WhatsApp' },
   };
 
   const EXTRAS = [
@@ -453,21 +454,21 @@ function animateCounter(el, target, duration = 1500) {
       addBubble('Ótimo! O que você precisa exatamente?', 'bot');
 
       if (state.serviceKey === 'food') {
-        addOption('🗂️ Cardápio digital + delivery',         () => { state.serviceKey = 'food';     stepUrgency(); });
-        addOption('🌐 Site completo com reservas',          () => { state.serviceKey = 'services'; stepUrgency(); });
-        addOption('⚡ Landing page de promoção',            () => { state.serviceKey = 'landing';  stepUrgency(); });
+        addOption('🗂️ Cardápio digital + delivery',         () => { state.serviceKey = 'food';       stepUrgency(); });
+        addOption('🌐 Site completo com reservas',          () => { state.serviceKey = 'services';   stepUrgency(); });
+        addOption('🤖 Chatbot de vendas no WhatsApp',       () => { state.serviceKey = 'automation'; stepUrgency(); });
       } else if (state.serviceKey === 'store') {
-        addOption('🛒 Loja virtual com catálogo completo',  () => { state.serviceKey = 'store';    stepUrgency(); });
-        addOption('📲 Catálogo + pedido pelo WhatsApp',    () => { state.serviceKey = 'services'; stepUrgency(); });
-        addOption('⚡ Landing page de oferta',              () => { state.serviceKey = 'landing';  stepUrgency(); });
+        addOption('🛒 Loja virtual com catálogo completo',  () => { state.serviceKey = 'store';      stepUrgency(); });
+        addOption('⚡ Landing page de oferta',              () => { state.serviceKey = 'landing';    stepUrgency(); });
+        addOption('🤖 Chatbot de vendas no WhatsApp',       () => { state.serviceKey = 'automation'; stepUrgency(); });
       } else if (state.serviceKey === 'services') {
-        addOption('🏢 Site institucional profissional',     () => { state.serviceKey = 'services'; stepUrgency(); });
-        addOption('⚡ Landing page para captar clientes',   () => { state.serviceKey = 'landing';  stepUrgency(); });
-        addOption('💻 Portfólio / página de apresentação', () => { state.serviceKey = 'services'; stepUrgency(); });
+        addOption('🏢 Site institucional profissional',     () => { state.serviceKey = 'services';   stepUrgency(); });
+        addOption('⚡ Landing page para captar clientes',   () => { state.serviceKey = 'landing';    stepUrgency(); });
+        addOption('🤖 Chatbot de vendas no WhatsApp',       () => { state.serviceKey = 'automation'; stepUrgency(); });
       } else {
-        addOption('🏢 Site institucional',                  () => { state.serviceKey = 'services'; stepUrgency(); });
-        addOption('⚡ Landing page de vendas',              () => { state.serviceKey = 'landing';  stepUrgency(); });
-        addOption('🛒 Loja virtual',                        () => { state.serviceKey = 'store';    stepUrgency(); });
+        addOption('🏢 Site institucional',                  () => { state.serviceKey = 'services';   stepUrgency(); });
+        addOption('⚡ Landing page de vendas',              () => { state.serviceKey = 'landing';    stepUrgency(); });
+        addOption('🤖 Chatbot de vendas no WhatsApp',       () => { state.serviceKey = 'automation'; stepUrgency(); });
       }
     });
   }
