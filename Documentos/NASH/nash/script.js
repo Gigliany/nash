@@ -335,7 +335,8 @@ function animateCounter(el, target, duration = 1500) {
   };
 
   const EXTRAS = [
-    { key: 'copy',        label: '📝 Copywriting profissional',        price: 150, recurring: false, group: null },
+    { key: 'automation',  label: '🤖 Automação de vendas WhatsApp',     price: 597, recurring: false, group: null },
+    { key: 'copy',        label: '📝 Copywriting profissional',         price: 150, recurring: false, group: null },
     { key: 'domain',      label: '🌐 Domínio + hospedagem (1 ano)',     price: 120, recurring: false, group: null },
     { key: 'maps',        label: '🗺️ Integração Google Maps / iFood',  price: 80,  recurring: false, group: null },
     { key: 'ads',         label: '📊 Gestão Google Ads',               price: 297, recurring: true,  group: null },
