@@ -334,10 +334,12 @@ function animateCounter(el, target, duration = 1500) {
   };
 
   const EXTRAS = [
-    { key: 'copy',        label: '📝 Copywriting profissional',      price: 150, recurring: false },
-    { key: 'domain',      label: '🌐 Domínio + hospedagem (1 ano)',   price: 120, recurring: false },
-    { key: 'maps',        label: '🗺️ Integração Google Maps / iFood', price: 80,  recurring: false },
-    { key: 'maintenance', label: '🔧 Manutenção mensal',              price: 97,  recurring: true  },
+    { key: 'copy',        label: '📝 Copywriting profissional',        price: 150, recurring: false, group: null },
+    { key: 'domain',      label: '🌐 Domínio + hospedagem (1 ano)',     price: 120, recurring: false, group: null },
+    { key: 'maps',        label: '🗺️ Integração Google Maps / iFood',  price: 80,  recurring: false, group: null },
+    { key: 'ads',         label: '📊 Gestão Google Ads',               price: 297, recurring: true,  group: null },
+    { key: 'maintenance', label: '🔧 Manutenção mensal',               price: 97,  recurring: true,  group: 'manut' },
+    { key: 'ondemand',    label: '🔄 Alteração sob demanda',           price: 97,  recurring: false, note: 'por alteração', group: 'manut' },
   ];
 
   /* estado da conversa */
@@ -495,13 +497,25 @@ function animateCounter(el, target, duration = 1500) {
         const btn = document.createElement('button');
         btn.className = 'nc-extra-btn';
         btn.dataset.key = ex.key;
+        const suffix = ex.note ? `/${ex.note}` : ex.recurring ? '/mês' : '';
         btn.innerHTML =
           `<span class="nc-extra-label">${ex.label}</span>` +
-          `<span class="nc-extra-price">+R$${ex.price}${ex.recurring ? '/mês' : ''}</span>`;
+          `<span class="nc-extra-price">+R$${ex.price}${suffix}</span>`;
 
         btn.addEventListener('click', () => {
           const active = btn.classList.toggle('active');
           if (active) {
+            /* se tem grupo, desativa os outros do mesmo grupo */
+            if (ex.group) {
+              grid.querySelectorAll('.nc-extra-btn').forEach(other => {
+                const otherKey = other.dataset.key;
+                const otherEx  = EXTRAS.find(e => e.key === otherKey);
+                if (other !== btn && otherEx && otherEx.group === ex.group) {
+                  other.classList.remove('active');
+                  state.extras = state.extras.filter(k => k !== otherKey);
+                }
+              });
+            }
             state.extras.push(ex.key);
           } else {
             state.extras = state.extras.filter(k => k !== ex.key);
@@ -544,7 +558,7 @@ function animateCounter(el, target, duration = 1500) {
     const svc       = SERVICES[state.serviceKey] || SERVICES.services;
     const rushFee   = state.urgency === 'urgente' ? 150 : 0;
     const extrasArr = state.extras.map(k => EXTRAS.find(e => e.key === k)).filter(Boolean);
-    const extrasSum = extrasArr.filter(e => !e.recurring).reduce((s, e) => s + e.price, 0);
+    const extrasSum = extrasArr.filter(e => !e.recurring && !e.note).reduce((s, e) => s + e.price, 0);
     const monthly   = extrasArr.filter(e => e.recurring).reduce((s, e) => s + e.price, 0);
     const total     = svc.base + rushFee + extrasSum;
 
@@ -552,8 +566,9 @@ function animateCounter(el, target, duration = 1500) {
     const rows = [
       { label: svc.label, value: `R$ ${svc.base}`, bold: false },
       ...(rushFee ? [{ label: '⚡ Urgência (entrega 7 dias)', value: `+ R$ ${rushFee}`, bold: false }] : []),
-      ...extrasArr.filter(e => !e.recurring).map(e => ({ label: e.label.replace(/^\S+\s/, ''), value: `+ R$ ${e.price}`, bold: false })),
-      ...extrasArr.filter(e =>  e.recurring).map(e => ({ label: e.label.replace(/^\S+\s/, ''), value: `+ R$ ${e.price}/mês`, bold: false })),
+      ...extrasArr.filter(e => !e.recurring && !e.note).map(e => ({ label: e.label.replace(/^\S+\s/, ''), value: `+ R$ ${e.price}`, bold: false })),
+      ...extrasArr.filter(e => e.note).map(e => ({ label: e.label.replace(/^\S+\s/, ''), value: `+ R$ ${e.price}/${e.note}`, bold: false })),
+      ...extrasArr.filter(e => e.recurring).map(e => ({ label: e.label.replace(/^\S+\s/, ''), value: `+ R$ ${e.price}/mês`, bold: false })),
     ];
 
     const rowsHtml = rows.map(r =>
