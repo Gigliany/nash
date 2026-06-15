@@ -1,0 +1,15 @@
+{
+  "name": "nash-whatsapp-bot",
+  "version": "1.0.0",
+  "description": "Nash chatbot de vendas para WhatsApp via Meta Cloud API",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "axios": "^1.6.0",
+    "express": "^4.18.2",
+    "dotenv": "^16.3.1"
+  }
+}
