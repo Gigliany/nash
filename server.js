@@ -1,6 +1,6 @@
 require('dotenv').config();
 const express = require('express');
-const { handleMessage, handleDone, getSession } = require('./flow');
+const { handleMessage, getSession } = require('./flow');
 
 const app  = express();
 app.use(express.json());
@@ -47,12 +47,7 @@ app.post('/webhook', async (req, res) => {
 
     console.log(`📩 [${phone}] step:${session.step} | reply:"${reply}"`);
 
-    /* redireciona para o handler correto */
-    if (session.step === 'done' && (reply === 'confirm_yes' || reply === 'confirm_no')) {
-      await handleDone(phone, reply);
-    } else {
-      await handleMessage(phone, msgType, reply, message.id);
-    }
+    await handleMessage(phone, msgType, reply, message.id);
 
   } catch (err) {
     console.error('Erro no webhook:', err);
